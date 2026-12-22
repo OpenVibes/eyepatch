@@ -48,7 +48,7 @@ class EyepatchApp : Application() {
 
     fun choose(id: String?) {
         val saved = vault.hubs.value.let { all -> all.firstOrNull { it.id == id } ?: all.firstOrNull() }
-        if (saved?.id == hub.value?.saved?.id) return
+        if (saved == hub.value?.saved) return
         val was = phone.state.value.offered
         hub.value?.close(); player.stop()
         hub.value = saved?.let { Hub(it, scope) }

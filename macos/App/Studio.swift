@@ -122,10 +122,10 @@ final class Thumbs: ObservableObject, @unchecked Sendable { @Published var image
                 a.append(Row(id: HubLink.key(h.id, x.id), name: x.name, detail: !x.online ? "Not connected" : x.kind == "playback" ? "Sound output" : h.info.name, place: h.info.name, online: x.online, live: x.state == "live"))
             }
         }
-        for c in MacEye.all() { e.append(Row(id: "mac:" + c.uniqueID, name: c.localizedName, detail: "This Mac", place: "This Mac", symbol: c.deviceType == .continuityCamera ? "iphone.gen3" : "web.camera")) }
+        for c in (Self.env["EYEPATCH_DEMO"] == nil ? MacEye.all() : []) { e.append(Row(id: "mac:" + c.uniqueID, name: c.localizedName, detail: "This Mac", place: "This Mac", symbol: c.deviceType == .continuityCamera ? "iphone.gen3" : "web.camera")) }
         e.append(Row(id: "screen", name: "A screen or window", detail: "This Mac", place: "This Mac", symbol: "macwindow"))
         for p in films { e.append(Row(id: "file:" + p, name: URL(fileURLWithPath: p).deletingPathExtension().lastPathComponent, detail: "Film, plays round and round", place: "This Mac", online: FileManager.default.fileExists(atPath: p), symbol: "film")) }
-        for m in MacEar.all() { a.append(Row(id: "mac:" + m.uniqueID, name: m.localizedName, detail: "This Mac", place: "This Mac")) }
+        for m in (Self.env["EYEPATCH_DEMO"] == nil ? MacEar.all() : []) { a.append(Row(id: "mac:" + m.uniqueID, name: m.localizedName, detail: "This Mac", place: "This Mac")) }
         if e != eyes { eyes = e }
         if a != ears { ears = a }
         if let g = dress.guest, guest == nil, eyes.contains(where: { $0.id == g && $0.online }) { follow(dress) }
