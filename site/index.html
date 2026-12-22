@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en" data-at="wine">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Eyepatch: patch any camera into any call</title>
+  <meta name="description" content="Pick one camera and one microphone from any of your devices, change the room behind you, clean the sound and join the call. Open source, and it runs on your own machines.">
+  <meta name="theme-color" content="#3d0a15">
+  <link rel="canonical" href="https://eyepatch.servewell.site/">
+  <meta property="og:title" content="Eyepatch: patch any camera into any call">
+  <meta property="og:description" content="One camera, one microphone, from any of your devices. Dressed, cleaned up and ready for the call.">
+  <meta property="og:image" content="https://eyepatch.servewell.site/assets/og.jpg">
+  <meta property="og:url" content="https://eyepatch.servewell.site/">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/gabarito.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // The 3D story needs WebGL and motion. Without either, the page stays a normal, still page.
+    (function (d) {
+      d.classList.add("js");
+      try { if (!matchMedia("(prefers-reduced-motion: reduce)").matches && document.createElement("canvas").getContext("webgl2")) d.classList.add("live"); } catch (e) {}
+    })(document.documentElement);
+  </script>
+</head>
+<body>
+  <a class="skip" href="#install">Skip to the downloads</a>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="glyph" viewBox="0 0 24 24"><g transform="rotate(-17 12 12)"><path d="M-2 6.6H26V8.3H-2z"/><path d="M1.6 6.9C4 6.2 8.2 6.2 10.7 6.9 11.1 11.6 9.2 16.4 6.2 16.4 3.1 16.4 1.2 11.6 1.6 6.9z"/></g><path fill-rule="evenodd" d="M16.7 8.6a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 1.9a3.1 3.1 0 1 1 0 6.2 3.1 3.1 0 0 1 0-6.2z"/><circle cx="16.7" cy="13.6" r="1.35"/></symbol>
+  </svg>
+
+  <header class="nav">
+    <a class="brand" href="#top"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#glyph"/></svg>Eyepatch</a>
+    <nav aria-label="Sections">
+      <a href="#bay">Try it</a>
+      <a href="#tools">Tools</a>
+      <a href="#phone">Phone</a>
+      <a href="https://github.com/OpenVibes/eyepatch">GitHub</a>
+      <a class="get" href="#install">Get it</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="story" id="top">
+      <div class="stage">
+        <div class="deep" aria-hidden="true"></div>
+        <canvas id="scene" aria-hidden="true"></canvas>
+
+        <section class="hero">
+          <div class="hero-words">
+            <h1><span>Patch any</span> <span>camera into</span> <span>any call.</span></h1>
+            <div class="hero-foot">
+              <p>Pick one camera and one microphone from any of your devices. Change the room behind you, clean up the sound, and join. It all runs on machines you own.</p>
+              <div class="go"><a class="btn bone" href="#install">Get Eyepatch</a><a class="btn bare" href="#bay">Try the patch bay</a></div>
+            </div>
+          </div>
+          <img class="poster" src="assets/face.webp" width="984" height="1080" alt="Eyepatch's face: a rounded bone-coloured head with a wine-red eyepatch over one eye and a camera lens for the other, hanging between a yellow and a green cable.">
+        </section>
+
+        <section class="bay" id="bay" aria-labelledby="bay-title">
+          <h2 id="bay-title">Pick an eye. Pick an ear.</h2>
+          <ul class="jacks eyes" aria-label="Cameras">
+            <li><button type="button" aria-pressed="true" data-pic="desk"><span class="face"><img src="assets/pic/desk.webp" width="960" height="540" alt=""></span><span class="label"><b>Desk webcam</b><small>on this Mac</small></span></button></li>
+            <li><button type="button" aria-pressed="false" data-pic="phone"><span class="face"><img src="assets/pic/phone.webp" width="960" height="540" alt=""></span><span class="label"><b>Your phone</b><small>over Wi-Fi</small></span></button></li>
+            <li><button type="button" aria-pressed="false" data-pic="shelf"><span class="face"><img src="assets/pic/shelf.webp" width="960" height="540" alt=""></span><span class="label"><b>Shelf camera</b><small>on the home server</small></span></button></li>
+            <li><button type="button" aria-pressed="false" data-pic="window"><span class="face"><img src="assets/pic/window.webp" width="960" height="540" alt=""></span><span class="label"><b>Window camera</b><small>on the old laptop</small></span></button></li>
+          </ul>
+          <div class="slot"><img src="assets/pic/desk.webp" width="960" height="540" alt="What the call sees"></div>
+          <ul class="jacks ears" aria-label="Microphones">
+            <li><button type="button" aria-pressed="true"><span class="face"></span><span class="label"><b>Headset</b><small>on this Mac</small></span></button></li>
+            <li><button type="button" aria-pressed="false"><span class="face"></span><span class="label"><b>Your phone</b><small>close to you</small></span></button></li>
+            <li><button type="button" aria-pressed="false"><span class="face"></span><span class="label"><b>Desk microphone</b><small>on the home server</small></span></button></li>
+          </ul>
+          <div class="bay-foot">
+            <p class="now" aria-live="polite">The call sees <b data-now="eye">Desk webcam</b> and hears <b data-now="ear">Headset</b>.</p>
+            <button type="button" class="btn small cover" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#glyph"/></svg><span>Cover</span></button>
+          </div>
+        </section>
+
+        <div class="inside" id="inside">
+          <section class="step" data-step="room">
+            <h2>Leave the room behind.</h2>
+            <p>Eyepatch cuts you out of the picture on your own machine and hangs something else behind you. Thirty backdrops come with it. Use your own picture, or keep your room and blur it.</p>
+            <div class="picks" role="group" aria-label="Backdrop" data-pick="room">
+              <button type="button" aria-pressed="true" data-id="green-room"><img src="assets/pic/green-room.webp" width="960" height="540" alt="" loading="lazy"><span>Green room</span></button>
+              <button type="button" aria-pressed="false" data-id="neon"><img src="assets/pic/neon.webp" width="960" height="540" alt="" loading="lazy"><span>Neon</span></button>
+              <button type="button" aria-pressed="false" data-id="great-wave"><img src="assets/pic/great-wave.webp" width="960" height="540" alt="" loading="lazy"><span>Great wave</span></button>
+              <button type="button" aria-pressed="false" data-id="tv-studio"><img src="assets/pic/tv-studio.webp" width="960" height="540" alt="" loading="lazy"><span>TV studio</span></button>
+            </div>
+          </section>
+          <section class="step" data-step="dress">
+            <h2>Hold an effect up to it.</h2>
+            <p>Eighteen effects and eight looks. Put one on everything, only on you, or only on the room. Let it snow if the meeting needs it.</p>
+            <div class="picks" role="group" aria-label="Effect" data-pick="effect">
+              <button type="button" aria-pressed="true" data-id="cartoon"><img src="assets/pic/cartoon.webp" width="960" height="540" alt="" loading="lazy"><span>Cartoon</span></button>
+              <button type="button" aria-pressed="false" data-id="sketch"><img src="assets/pic/sketch.webp" width="960" height="540" alt="" loading="lazy"><span>Sketch</span></button>
+              <button type="button" aria-pressed="false" data-id="halftone"><img src="assets/pic/halftone.webp" width="960" height="540" alt="" loading="lazy"><span>Halftone</span></button>
+              <button type="button" aria-pressed="false" data-id="thermal"><img src="assets/pic/thermal.webp" width="960" height="540" alt="" loading="lazy"><span>Thermal</span></button>
+            </div>
+          </section>
+          <section class="step" data-step="sound">
+            <h2>Lose the fan. Keep the voice.</h2>
+            <p>Two noise filters, both on your own machine. Steady takes out fans, keys and hum. Only my voice, on the Mac, takes the dog out too.</p>
+            <div class="switch" role="group" aria-label="Noise filter" data-pick="filter">
+              <button type="button" aria-pressed="false" data-id="off">Off</button>
+              <button type="button" aria-pressed="true" data-id="steady">Steady</button>
+              <button type="button" aria-pressed="false" data-id="voice">Only my voice</button>
+            </div>
+            <ul class="key"><li class="k-voice">Voice</li><li class="k-fan">Fan</li><li class="k-dog">Dog</li></ul>
+          </section>
+          <section class="step" data-step="home">
+            <h2>It never leaves the house.</h2>
+            <p>The hub is a small server on a computer you own. It passes pictures and sound between your devices and saves neither. A camera is on only while someone is watching it, and for five seconds after.</p>
+          </section>
+          <span class="pin" data-on="room" data-at="you">You</span><span class="pin high" data-on="room" data-at="backdrop">The backdrop</span><span class="pin" data-on="room" data-at="left">The room you left</span>
+          <span class="pin below" data-on="home" data-at="phone">Phone</span><span class="pin below" data-on="home" data-at="hub">Hub</span><span class="pin below" data-on="home" data-at="mac">Mac or browser</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="tools" id="tools" aria-labelledby="tools-title">
+      <h2 id="tools-title">Plug in a tool.</h2>
+      <div class="belt">
+        <ul class="row" role="tablist" aria-label="Tools">
+          <li><button type="button" role="tab" id="t-scenes" data-tool="scenes"><svg viewBox="0 0 24 24"><path d="M4 7.5h16M4 7.5 6 4h12l2 3.5v9A2.5 2.5 0 0 1 17.500 19h-11A2.500 2.500 0 0 1 4 16.500zM10 11h4"/></svg>Scenes</button></li>
+          <li><button type="button" role="tab" id="t-backdrops" data-tool="backdrops"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 17 5-5 3.500 3.500L15 13l5 4.500"/><circle cx="15.500" cy="9.200" r="1.300"/></svg>Backdrops</button></li>
+          <li><button type="button" role="tab" id="t-effects" data-tool="effects"><svg viewBox="0 0 24 24"><path d="M4 20 14.500 9.500M13 11l-2-2M17 3v4M15 5h4M20 11v3M18.500 12.500h3M8 3v3M6.500 4.500h3"/></svg>Effects</button></li>
+          <li><button type="button" role="tab" id="t-look" data-tool="look"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M18.400 5.600 17 7M7 17l-1.400 1.400"/></svg>Light</button></li>
+          <li><button type="button" role="tab" id="t-you" data-tool="you"><svg viewBox="0 0 24 24"><circle cx="6.500" cy="13" r="3.500"/><circle cx="17.500" cy="13" r="3.500"/><path d="M10 12.500c1.300-1 2.700-1 4 0M3 12l1.500-4M21 12l-1.500-4"/></svg>Props</button></li>
+          <li><button type="button" role="tab" id="t-words" data-tool="words"><svg viewBox="0 0 24 24"><path d="M3.500 18 8 6h1l4.500 12M5 14.500h7M20.500 11v7M20.500 14.500a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></svg>On screen</button></li>
+          <li><button type="button" role="tab" id="t-second" data-tool="second"><svg viewBox="0 0 24 24"><rect x="3" y="4.500" width="13" height="10" rx="2.500"/><rect x="11" y="11" width="10" height="8.500" rx="2.500"/></svg>Second camera</button></li>
+          <li><button type="button" role="tab" id="t-voice" data-tool="voice"><svg viewBox="0 0 24 24"><path d="M4 10v4M8 6.500v11M12 3.500v17M16 7.500v9M20 10.500v3"/></svg>Voice</button></li>
+          <li><button type="button" role="tab" id="t-play" data-tool="play"><svg viewBox="0 0 24 24"><path d="m4 20 4.500-12L16 15.500zM14 4c.5 2-.5 3.500-2 4M20 10c-2-.5-3.500.5-4 2M18 4l-3 5M20.500 15.500h.01M9.500 3.500h.01"/></svg>Reactions</button></li>
+          <li><button type="button" role="tab" id="t-takes" data-tool="takes"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M8 5v14M16 5v14M3 12h5M16 12h5"/></svg>Film editor</button></li>
+        </ul>
+        <div class="screen">
+          <article data-tool="scenes" aria-labelledby="t-scenes"><img src="assets/shots/scenes.webp" width="1600" height="1042" alt="The Mac app in its Sticker scene: a halftone cut-out of a sitter with a white outline on yellow, cameras on the left and microphones on the right"><p>A scene remembers everything you set, and which camera and microphone go with it. Five are ready: Desk, Meeting, Studio, Sticker and Late show. A shortcut jumps to the next one from inside any app.</p></article>
+          <article data-tool="backdrops" aria-labelledby="t-backdrops"><img src="assets/shots/backdrops.webp" width="1600" height="1042" loading="lazy" alt="The Mac app with a neon studio behind the sitter and the row of backdrops open"><p>Fourteen real rooms, ten drawn ones and plain rolls, five paintings and one nebula. Or your own picture, a colour, your room blurred, or your room in black and white with only you in colour.</p></article>
+          <article data-tool="effects" aria-labelledby="t-effects"><img src="assets/shots/effects.webp" width="1600" height="1042" loading="lazy" alt="The Mac app with the Cartoon effect on and the row of effects open"><p>Cartoon, halftone, old film, VHS, thermal, kaleidoscope and a dozen more, with a strength you can set. Snow, rain, lights and embers can drift through the air.</p></article>
+          <article data-tool="look" aria-labelledby="t-look"><img src="assets/shots/look.webp" width="1600" height="1042" loading="lazy" alt="The Mac app with the Golden look and its sliders open"><p>Eight looks to start from, then light, contrast, warmth and colour by hand. One slider puts a soft light on your face alone. Another cleans up a grainy picture.</p></article>
+          <article data-tool="you" aria-labelledby="t-you"><img src="assets/shots/you.webp" width="1600" height="1042" loading="lazy" alt="The Mac app with a drawn crown sitting on the sitter's hat"><p>An eyepatch, a crown, cat ears, a monocle and seven more, pinned to your face and turning with it. Add a sticker outline, or a coloured light from behind.</p></article>
+          <article data-tool="words" aria-labelledby="t-words"><img src="assets/shots/words.webp" width="1600" height="1042" loading="lazy" alt="The Mac app with a name strap on the picture and a television studio behind"><p>Your name on a strap, live captions, a clock, a countdown. And a script that floats by your camera, where only you can read it.</p></article>
+          <article data-tool="second" aria-labelledby="t-second"><img src="assets/shots/second.webp" width="1600" height="1042" loading="lazy" alt="The Mac app with a phone's camera in a round window over the main picture"><p>Put a second camera in the picture: your desk, a guest's phone, a window on your screen or a film. In a circle, in a corner, side by side, or behind you.</p></article>
+          <article data-tool="voice" aria-labelledby="t-voice"><img src="assets/shots/voice.webp" width="1600" height="1042" loading="lazy" alt="The Mac app's voice tools: noise filter, tone, characters and loudness"><p>Two noise filters, five tones, and six characters from Giant to Alien. It evens out loud and quiet, hushes the gaps between words, and can wait for a slow camera so your lips match.</p></article>
+          <article data-tool="play" aria-labelledby="t-play"><img src="assets/shots/play.webp" width="1600" height="1042" loading="lazy" alt="The Mac app's reactions and sound pads"><p>Throw a heart or confetti into the picture, or play a rimshot into the call. With hand signs on, a thumb up sends a thumb and a peace sign throws confetti.</p></article>
+          <article data-tool="takes" aria-labelledby="t-takes"><img src="assets/shots/takes.webp" width="1600" height="1085" loading="lazy" alt="The film editor: a recording on a timeline with its sound, and looks, effects and captions beside it"><p>Record, then edit it right there. Split, reorder, cut the silences, change the speed, add a title, captions and music. Save a film, a GIF or only the sound, in four shapes from wide to story.</p></article>
+        </div>
+        <svg class="wire" aria-hidden="true"><path class="shade"/><path class="line"/><circle r="8"/></svg>
+      </div>
+    </section>
+
+    <section class="phone" id="phone" aria-labelledby="phone-title">
+      <div class="phone-words">
+        <h2 id="phone-title">Your phone is a camera too.</h2>
+        <p>Prop it up, plug it in from the app, and it shows up in the patch bay like any other camera. Pick its lens and its zoom from the Mac. It keeps filming with its screen off.</p>
+        <p>It works the other way round too. Watch any camera from the sofa, or use the phone as a remote for the Mac while you talk.</p>
+        <a class="btn ink" href="https://github.com/OpenVibes/eyepatch/releases/latest/download/Eyepatch-android.apk">Download for Android</a>
+      </div>
+      <div class="phones">
+        <figure><img src="assets/shots/phone-remote.webp" width="540" height="1205" loading="lazy" alt="The phone as a remote: Cover, Mute, Record and Picture, scenes, reactions, cameras and microphones"><figcaption>Remote</figcaption></figure>
+        <figure><img src="assets/shots/phone-camera.webp" width="540" height="1205" loading="lazy" alt="The phone as a camera, on air with two watching"><figcaption>Camera</figcaption></figure>
+        <figure><img src="assets/shots/phone-watch.webp" width="540" height="1205" loading="lazy" alt="The phone watching the desk camera, with its own small patch bay"><figcaption>Viewer</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="install" id="install" aria-labelledby="install-title">
+      <h2 id="install-title">Set it up.</h2>
+      <ol>
+        <li>
+          <h3>The hub</h3>
+          <p>On a Linux computer at home, with or without a camera plugged in. You need Docker.</p>
+          <pre><code>git clone https://github.com/OpenVibes/eyepatch
+cd eyepatch/server
+cp .env.example .env
+# in .env, set the address it listens on
+docker compose up -d --build</code></pre>
+          <p>Open <code>http://my-server:8970/app/</code> and make your account. The browser already works as a viewer and a studio.</p>
+        </li>
+        <li>
+          <h3>The phone</h3>
+          <p>Install the app, open Devices in the browser, and scan the code it shows. Android 10 or newer.</p>
+          <a class="btn wine" href="https://github.com/OpenVibes/eyepatch/releases/latest/download/Eyepatch-android.apk">Eyepatch for Android</a>
+        </li>
+        <li>
+          <h3>The Mac</h3>
+          <p>Drag it to Applications. It isn't notarised, so the first time macOS sends you to System Settings, Privacy &amp; Security, to press Open Anyway. macOS 14 or newer.</p>
+          <a class="btn wine" href="https://github.com/OpenVibes/eyepatch/releases/latest/download/Eyepatch-mac.dmg">Eyepatch for Mac</a>
+        </li>
+      </ol>
+      <aside>
+        <h3>About the camera in your call app</h3>
+        <p>macOS only lets an app add a camera if a developer team signed it, so the download above comes without that part. Two ways round it:</p>
+        <ul>
+          <li>Open the clean window and share that window in the call. It shows only the picture.</li>
+          <li>Build it with your own Apple developer team: <code>macos/build.sh</code>. Then Eyepatch is in the camera list of every call app.</li>
+        </ul>
+        <p>The Mac app also works alone with the cameras and microphones you already have on it. The hub adds the ones on your other machines.</p>
+      </aside>
+    </section>
+  </main>
+
+  <section class="end">
+    <svg class="mask" viewBox="0 0 1024 1024" aria-hidden="true">
+      <defs>
+        <linearGradient id="e1" x2=".25" y2="1"><stop offset="0" stop-color="#FFF8EC"/><stop offset="1" stop-color="#EAD9BD"/></linearGradient>
+        <linearGradient id="e2" x2=".3" y2="1"><stop offset="0" stop-color="#8A1B31"/><stop offset="1" stop-color="#4C0C1A"/></linearGradient>
+        <linearGradient id="e3" x2="1" y2="1"><stop offset="0" stop-color="#FFE08A"/><stop offset=".45" stop-color="#FFC247"/><stop offset="1" stop-color="#D98718"/></linearGradient>
+        <radialGradient id="e4" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="#5A3B46"/><stop offset=".42" stop-color="#2A171C"/><stop offset="1" stop-color="#0C0607"/></radialGradient>
+        <clipPath id="e5"><rect width="1024" height="1024" rx="270"/></clipPath>
+      </defs>
+      <g clip-path="url(#e5)"><rect width="1024" height="1024" fill="url(#e1)"/><g transform="translate(-62 -106) scale(1.13)"><g transform="rotate(-17 512 512)"><path d="M-300 322h1624v74H-300z" fill="url(#e2)"/><path d="M118 330C220 304 400 304 502 330 520 520 440 722 310 722 180 722 100 520 118 330z" fill="url(#e2)"/><path d="M150 362C240 340 380 340 470 362 482 520 416 688 310 688 204 688 138 520 150 362z" fill="none" stroke="#F7EDDD" stroke-opacity=".5" stroke-width="9" stroke-linecap="round" stroke-dasharray="26 22"/></g>
+        <circle cx="702" cy="560" r="212" fill="#140D0E"/><circle cx="702" cy="560" r="172" fill="none" stroke="url(#e3)" stroke-width="40"/><circle cx="702" cy="560" r="150" fill="url(#e4)"/>
+        <g class="gaze"><circle cx="702" cy="560" r="92" fill="none" stroke="#FFC247" stroke-opacity=".26" stroke-width="7"/><circle cx="702" cy="560" r="62" fill="#080405"/><circle cx="650" cy="500" r="42" fill="#FFFDF8"/><circle cx="762" cy="622" r="17" fill="#FFFDF8" fill-opacity=".7"/></g>
+        <path d="M452 850C520 880 600 872 664 822" fill="none" stroke="#140D0E" stroke-width="34" stroke-linecap="round"/></g></g>
+    </svg>
+    <h2>See you on the call.</h2>
+    <div class="go"><a class="btn bone" href="#install">Get Eyepatch</a><a class="btn bare" href="https://github.com/OpenVibes/eyepatch">Read the code</a></div>
+  </section>
+
+  <footer class="foot">
+    <p>Eyepatch is free and open source under the MIT licence. Its call microphone is built on BlackHole (GPL-3), the noise filter is RNNoise, and the browser finds you with MediaPipe.</p>
+    <p>The sitters on this page are paintings from The Metropolitan Museum of Art's open collection. Rooms by Poly Haven, CC0.</p>
+    <p><a href="https://github.com/OpenVibes/eyepatch">GitHub</a> <a href="https://servewell.site/">More from Server Project</a></p>
+  </footer>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
