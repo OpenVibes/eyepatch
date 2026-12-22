@@ -181,7 +181,7 @@ final class Thumbs: ObservableObject, @unchecked Sendable { @Published var image
     func join(_ address: String, code: String, key: String) {
         joining = true
         Task {
-            do { let h = try await HubLink.join(address, code: code.filter { !$0.isWhitespace }, key: key, name: Host.current().localizedName ?? "Mac"); add(h); say("Paired with \(h.name)."); panel = nil } catch { say(error.localizedDescription, bad: true) }
+            do { let h = try await HubLink.join(address, code: code.filter { !$0.isWhitespace }, key: key, name: Eyepatch.thisMac); add(h); say("Paired with \(h.name)."); panel = nil } catch { say(error.localizedDescription, bad: true) }
             joining = false
         }
     }

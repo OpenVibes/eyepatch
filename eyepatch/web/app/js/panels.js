@@ -233,8 +233,8 @@ export function remote(ui, id) {
     if (s.scenes?.length) { const f = el('<div class="field"><span>Scene</span></div>'); f.append(choices(s.scenes.map(n => [n, n]), s.scene, v => act('scene', v), 'Scene')); parts.push(f) }
     if (s.reactions?.length) { const f = el('<div class="field"><span>React</span></div>'), c = el(`<div class="choices">${s.reactions.map(n => `<button type="button" data-r="${esc(n)}">${esc(n)}</button>`).join('')}</div>`); c.onclick = e => { const b = e.target.closest('button'); if (b) act('react', b.dataset.r) }; f.append(c); parts.push(f) }
     for (const [k, rows, t] of [['eye', ui.sources.eyes, 'Eye'], ['ear', ui.sources.ears, 'Ear']]) {
-      const on = rows.filter(r => r.online && !r.hidden)
-      const f = el(`<label class="field"><span>${t}</span><select>${on.some(r => r.id === s[k]) ? '' : `<option selected disabled>${esc(s[k + '_name'] || 'Something on the Mac')}</option>`}${on.map(r => `<option value="${r.id}" ${r.id === s[k] ? 'selected' : ''}>${esc(r.name)}</option>`).join('')}</select></label>`)
+      const on = rows.filter(r => r.online && !r.hidden), mine = r => r.id === s[k] || String(s[k]).endsWith(':' + r.id)   // the Mac knows more hubs than this one
+      const f = el(`<label class="field"><span>${t}</span><select>${on.some(mine) ? '' : `<option selected disabled>${esc(s[k + '_name'] || 'Something on the Mac')}</option>`}${on.map(r => `<option value="${r.id}" ${mine(r) ? 'selected' : ''}>${esc(r.name)}</option>`).join('')}</select></label>`)
       $('select', f).onchange = e => act(k, e.target.value); parts.push(f)
     }
     box.replaceChildren(...parts)

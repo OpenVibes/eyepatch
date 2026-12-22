@@ -103,7 +103,7 @@ final class HubLink: NSObject, Identifiable, URLSessionWebSocketDelegate {
         var s = request("api/v1/studio"); s.url = URL(string: r.url!.absoluteString.replacingOccurrences(of: "/events", with: "/studio"))
         let w = session.webSocketTask(with: s)
         studio = w; w.resume(); lastState = ""
-        send(w, ["type": "hello", "name": Host.current().localizedName ?? "Mac", "uid": Self.uid]); report(state); obey(w)
+        send(w, ["type": "hello", "name": Eyepatch.thisMac, "uid": Self.uid]); report(state); obey(w)
     }
     private static let uid: String = { let d = UserDefaults.standard; if let u = d.string(forKey: "studio") { return u }; let u = UUID().uuidString; d.set(u, forKey: "studio"); return u }()
 
@@ -194,4 +194,9 @@ enum HubBook {
         try? d.write(to: file)
         try? FileManager.default.setAttributes([.posixPermissions: 0o600], ofItemAtPath: file.path)
     }
+}
+
+extension Eyepatch {
+    /// What this Mac calls itself to a hub. EYEPATCH_NAME is for pictures that shouldn't show the real one.
+    static var thisMac: String { ProcessInfo.processInfo.environment["EYEPATCH_NAME"] ?? Host.current().localizedName ?? "Mac" }
 }
