@@ -1,0 +1,2 @@
+Copied from github.com/ExistentialAudio/BlackHole at fd80bb0. GPL-3.0, see LICENSE.
+Only change: BlackHole.icns is Eyepatch's icon. Everything else is set at build time by ../../audio-driver.sh.

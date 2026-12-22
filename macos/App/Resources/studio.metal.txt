@@ -1,0 +1,125 @@
+// How one picture is made: framed, dressed (colour, backdrop, light), given its effect, then everything on top.
+// uv has its origin at the bottom left, as in the web app's shaders; pictures have theirs at the top left.
+struct V { float4 at [[position]]; float2 uv; };
+constexpr sampler smooth(filter::linear, address::clamp_to_edge);
+
+vertex V full(uint i [[vertex_id]]) {
+  float2 p = float2(i == 1 ? 3 : -1, i == 2 ? 3 : -1);
+  return V{float4(p, 0, 1), p * .5 + .5};
+}
+static float2 flip(float2 uv) { return float2(uv.x, 1 - uv.y); }
+static float luma(float3 c) { return dot(c, float3(.2126, .7152, .0722)); }
+
+// Catmull-Rom in nine reads: a 720p camera on a 1080p picture stays crisp.
+static float4 crisp(texture2d<float> t, float2 uv) {
+  float2 size = float2(t.get_width(), t.get_height()), p = uv * size, c = floor(p - .5) + .5, f = p - c;
+  float2 w0 = f * (-.5 + f * (1 - .5 * f)), w1 = 1 + f * f * (-2.5 + 1.5 * f), w2 = f * (.5 + f * (2 - 1.5 * f)), w3 = f * f * (-.5 + .5 * f);
+  float2 w12 = w1 + w2, a = (c - 1) / size, b = (c + w2 / w12) / size, d = (c + 2) / size;
+  float4 o = t.sample(smooth, float2(b.x, a.y)) * w12.x * w0.y + t.sample(smooth, float2(a.x, b.y)) * w0.x * w12.y
+    + t.sample(smooth, b) * w12.x * w12.y + t.sample(smooth, float2(d.x, b.y)) * w3.x * w12.y + t.sample(smooth, float2(b.x, d.y)) * w12.x * w3.y;
+  return o / (w12.x * w0.y + w0.x * w12.y + w12.x * w12.y + w3.x * w12.y + w12.x * w3.y);
+}
+
+struct Framing { float2 cam, out, pan; float zoom, turn, flip, whole; };
+fragment float4 frame(V in [[stage_in]], texture2d<float> cam [[texture(0)]], constant Framing &g [[buffer(0)]]) {
+  float2 q = in.uv - .5;
+  float a = g.turn * 1.5707963;
+  bool side = fmod(g.turn, 2) > .5;
+  float2 cam2 = side ? g.cam.yx : g.cam;
+  float ro = g.out.x / g.out.y, rc = cam2.x / cam2.y;
+  bool fit = side || g.whole > .5;   // sideways pictures and screens are shown whole
+  q *= fit ? (rc < ro ? float2(ro / rc, 1) : float2(1, rc / ro)) : (rc > ro ? float2(ro / rc, 1) : float2(1, rc / ro));
+  if (g.flip > .5) q.x = -q.x;
+  q = q / g.zoom + g.pan;
+  bool outside = abs(q.x) > .5 || abs(q.y) > .5;
+  float2 r = q * cam2;
+  r = float2(cos(a) * r.x - sin(a) * r.y, sin(a) * r.x + cos(a) * r.y);
+  float3 c = outside ? float3(.078, .05, .055) : saturate(crisp(cam, flip(r / g.cam + .5)).rgb);
+  return float4(c, 1);
+}
+
+// The room without the person, ready to be blurred: colour where the room is, and how much of it is room.
+fragment float4 room(V in [[stage_in]], texture2d<float> pic [[texture(0)]], texture2d<float> mask [[texture(1)]]) {
+  float2 t = flip(in.uv);
+  float r = 1 - smoothstep(.1, .5, mask.sample(smooth, t).r);
+  return float4(pic.sample(smooth, t).rgb * r, r);
+}
+fragment float4 copy(V in [[stage_in]], texture2d<float> pic [[texture(0)]]) { return pic.sample(smooth, flip(in.uv)); }
+
+struct Dress {
+  float4 colour, line, rim;       // backdrop colour; outline colour and width share; rim light colour and strength
+  float2 backSize, drift;
+  float light, contrast, warmth, sat, vignette, edge, rimSide, ratio;
+  int mode;                       // 0 the room, 1 blurred, 2 picture, 3 colour, 4 grey room
+};
+static float3 grade(float3 c, constant Dress &d) {
+  c *= exp2(d.light * 1.6);
+  c *= float3(1 + d.warmth * .22, 1 + d.warmth * .02, 1 - d.warmth * .26);
+  c = saturate(mix(float3(luma(c)), c, 1 + d.sat));
+  float3 s = c * c * (3 - 2 * c);
+  c = d.contrast > 0 ? mix(c, s, d.contrast * 1.3) : mix(c, .5 + (c - .5) * .62, -d.contrast);
+  return saturate(c);
+}
+fragment float4 dress(V in [[stage_in]], texture2d<float> pic [[texture(0)]], texture2d<float> mask [[texture(1)]],
+                      texture2d<float> blurred [[texture(2)]], texture2d<float> back [[texture(3)]], texture2d<float> grown [[texture(4)]],
+                      texture2d<float> wide [[texture(5)]], constant Dress &d [[buffer(0)]]) {
+  float2 uv = in.uv, t = flip(uv);
+  float3 c = grade(pic.sample(smooth, t).rgb, d);
+  float m = smoothstep(.5 - d.edge, .5 + d.edge, mask.sample(smooth, t).r);
+  if (d.rim.a > 0) {   // a lamp behind you, on one side
+    float2 to = float2(d.rimSide * .02, -.01);
+    float near = 1 - smoothstep(.3, .8, wide.sample(smooth, t + to).r);
+    float lit = near * near * smoothstep(.55, .85, mask.sample(smooth, t).r) * d.rim.a;
+    c = 1 - (1 - c) * (1 - d.rim.rgb * saturate(lit * (.16 + 1.5 * luma(c))));
+  }
+  if (d.mode > 0) {
+    float3 b;
+    if (d.mode == 1) { float4 q = blurred.sample(smooth, t); b = grade(q.rgb / max(q.a, .02), d); }
+    else if (d.mode == 2) {
+      float rb = d.backSize.x / d.backSize.y;
+      float2 w = uv - .5;
+      w *= rb > d.ratio ? float2(d.ratio / rb, 1) : float2(1, rb / d.ratio);
+      w = w * (length(d.drift) > 0 ? .92 : 1) + d.drift;
+      b = back.sample(smooth, float2(w.x + .5, .5 - w.y)).rgb;
+    } else if (d.mode == 3) b = d.colour.rgb;
+    else b = float3(luma(c)) * .82;
+    c = mix(b, c, m);
+  }
+  if (d.line.a > 0) {   // cut out like a sticker
+    float ring = smoothstep(.35, .65, grown.sample(smooth, t).r);
+    c = mix(c, d.line.rgb, ring * (1 - m));
+  }
+  float far = length((uv - .5) * float2(1.1, 1));
+  c *= 1 - d.vignette * smoothstep(.32, .86, far);
+  return float4(c, 1);
+}
+
+struct FX { float2 size; float time, k; int fx, air, where; };
+fragment float4 effect(V in [[stage_in]], texture2d<float> src [[texture(0)]], texture2d<float> mask [[texture(1)]], constant FX &u [[buffer(0)]]) {
+  Effect e{src, smooth, in.uv, u.size, u.time, u.k, u.fx, u.air};
+  float4 o = e.go();
+  if (u.where == 0) return o;
+  float m = smoothstep(.35, .65, mask.sample(smooth, flip(in.uv)).r);
+  return mix(src.sample(smooth, flip(in.uv)), o, u.where == 1 ? m : 1 - m);
+}
+
+// A picture laid on top: a name, a sticker, the second camera, the patch.
+struct Quad { float2 centre, half_, canvas; float4 crop, border; float angle, alpha, round, width, grow; int kind; };
+struct Q { float4 at [[position]]; float2 uv; float2 p; };
+vertex Q lay(uint i [[vertex_id]], constant Quad &q [[buffer(0)]]) {
+  float2 s = float2(i & 1 ? 1 : -1, i & 2 ? 1 : -1), p = s * (q.half_ + q.grow);
+  float2 r = float2(cos(q.angle) * p.x - sin(q.angle) * p.y, sin(q.angle) * p.x + cos(q.angle) * p.y) + q.centre;
+  return Q{float4(r.x / q.canvas.x * 2 - 1, 1 - r.y / q.canvas.y * 2, 0, 1), s * (q.half_ + q.grow) / q.half_ * .5 + .5, p};
+}
+fragment float4 sprite(Q in [[stage_in]], texture2d<float> pic [[texture(0)]], constant Quad &q [[buffer(0)]]) {
+  if (q.kind == 1) {   // an iris that opens over the old scene
+    float d = length(in.p) - q.round;
+    return pic.sample(smooth, in.uv) * smoothstep(-1.5, 1.5, d);
+  }
+  float2 e = abs(in.p) - (q.half_ - q.round);
+  float d = length(max(e, float2(0))) + min(max(e.x, e.y), 0.0f) - q.round;
+  float4 c = pic.sample(smooth, mix(q.crop.xy, q.crop.zw, saturate(in.uv)));
+  if (q.kind == 2) c.a = 1;                       // a camera's picture has no alpha of its own
+  if (q.width > 0) c = mix(c, q.border, smoothstep(-q.width - .75, -q.width + .75, d));
+  return c * q.alpha * (q.round > 0 || q.width > 0 ? 1 - smoothstep(-.75, .75, d) : 1);
+}
