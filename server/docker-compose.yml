@@ -1,0 +1,31 @@
+name: eyepatch
+services:
+  hub:
+    build: { context: .., dockerfile: server/Dockerfile }
+    image: eyepatch-hub
+    restart: unless-stopped
+    init: true
+    network_mode: host                      # it listens on EYEPATCH_HOST only
+    user: "1000:${VIDEO_GID:-44}"           # the "video" group, which owns the cameras: getent group video
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    device_cgroup_rules: ["c 81:* rw"]      # cameras only, and still there after a replug
+    volumes:
+      - data:/data
+      - /dev:/dev:ro
+      - ${PULSE_DIR:-/run/user/1000/pulse}:/run/pulse:ro
+    environment:
+      EYEPATCH_HOST: ${EYEPATCH_HOST:-127.0.0.1}
+      EYEPATCH_PORT: ${EYEPATCH_PORT:-8970}
+      EYEPATCH_NAME: ${EYEPATCH_NAME:-}
+      EYEPATCH_PUBLIC_URL: ${EYEPATCH_PUBLIC_URL:-}
+      EYEPATCH_CAMERAS: ${EYEPATCH_CAMERAS:-auto}
+      EYEPATCH_SOUND: ${EYEPATCH_SOUND:-auto}
+      EYEPATCH_REGISTRATION: ${EYEPATCH_REGISTRATION:-closed}
+      PULSE_SERVER: unix:/run/pulse/native
+      HOME: /tmp
+    logging: { options: { max-size: "1m", max-file: "2" } }
+volumes:
+  data:

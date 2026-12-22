@@ -1,0 +1,242 @@
+[
+ {
+  "id": "green-room",
+  "title": "Green room",
+  "group": "Rooms",
+  "by": "Poly Haven",
+  "license": "CC0",
+  "source": "https://polyhaven.com/a/photo_studio_loft_hall"
+ },
+ {
+  "id": "big-window",
+  "title": "Big window",
+  "group": "Rooms",
+  "by": "Poly Haven",
+  "license": "CC0",
+  "source": "https://polyhaven.com/a/brown_photostudio_02"
+ },
+ {
+  "id": "reading-room",
+  "title": "Reading room",
+  "group": "Rooms",
+  "by": "Poly Haven",
+  "license": "CC0",
+  "source": "https://polyhaven.com/a/reading_room"
+ },
+ {
+  "id": "yellow-sofa",
+  "title": "Yellow sofa",
+  "group": "Rooms",
+  "by": "Poly Haven",
+  "license": "CC0",
+  "source": "https://polyhaven.com/a/colorful_studio"
+ },
+ {
+  "id": "cafe",
+  "title": "Corner café",
+  "group": "Rooms",
+  "by": "Poly Haven",
+  "license": "CC0",
+  "source": "https://polyhaven.com/a/comfy_cafe"
+ },
+ {
+  "id": "glass-house",
+  "title": "Glass house",
+  "group": "Rooms",
+  "by": "Poly Haven",
+  "license": "CC0",
+  "source": "https://polyhaven.com/a/glasshouse_interior"
+ },
+ {
+  "id": "artist",
+  "title": "Painter's window",
+  "group": "Rooms",
+  "by": "Poly Haven",
+  "license": "CC0",
+  "source": "https://polyhaven.com/a/artist_workshop"
+ },
+ {
+  "id": "mantelpiece",
+  "title": "Mantelpiece",
+  "group": "Rooms",
+  "by": "Poly Haven",
+  "license": "CC0",
+  "source": "https://polyhaven.com/a/lythwood_room"
+ },
+ {
+  "id": "fireside",
+  "title": "Fireside",
+  "group": "Rooms",
+  "by": "Poly Haven",
+  "license": "CC0",
+  "source": "https://polyhaven.com/a/fireplace"
+ },
+ {
+  "id": "garden",
+  "title": "Garden",
+  "group": "Rooms",
+  "by": "Poly Haven",
+  "license": "CC0",
+  "source": "https://polyhaven.com/a/veranda"
+ },
+ {
+  "id": "laboratory",
+  "title": "Old laboratory",
+  "group": "Rooms",
+  "by": "Poly Haven",
+  "license": "CC0",
+  "source": "https://polyhaven.com/a/vintage_measuring_lab"
+ },
+ {
+  "id": "tv-studio",
+  "title": "TV studio",
+  "group": "Rooms",
+  "by": "Poly Haven",
+  "license": "CC0",
+  "source": "https://polyhaven.com/a/tv_studio"
+ },
+ {
+  "id": "neon",
+  "title": "Neon tubes",
+  "group": "Rooms",
+  "by": "Poly Haven",
+  "license": "CC0",
+  "source": "https://polyhaven.com/a/neon_photostudio"
+ },
+ {
+  "id": "moon-set",
+  "title": "Moon set",
+  "group": "Rooms",
+  "by": "Poly Haven",
+  "license": "CC0",
+  "source": "https://polyhaven.com/a/moon_lab"
+ },
+ {
+  "id": "harbour",
+  "title": "Night harbour",
+  "group": "Drawn",
+  "by": "Eyepatch",
+  "license": "MIT",
+  "source": ""
+ },
+ {
+  "id": "hills",
+  "title": "Paper hills",
+  "group": "Drawn",
+  "by": "Eyepatch",
+  "license": "MIT",
+  "source": ""
+ },
+ {
+  "id": "sunburst",
+  "title": "Sunburst",
+  "group": "Drawn",
+  "by": "Eyepatch",
+  "license": "MIT",
+  "source": ""
+ },
+ {
+  "id": "patch",
+  "title": "The big patch",
+  "group": "Drawn",
+  "by": "Eyepatch",
+  "license": "MIT",
+  "source": ""
+ },
+ {
+  "id": "terrazzo",
+  "title": "Terrazzo",
+  "group": "Drawn",
+  "by": "Eyepatch",
+  "license": "MIT",
+  "source": ""
+ },
+ {
+  "id": "blueprint",
+  "title": "Lens blueprint",
+  "group": "Drawn",
+  "by": "Eyepatch",
+  "license": "MIT",
+  "source": ""
+ },
+ {
+  "id": "roll-ink",
+  "title": "Paper roll, ink",
+  "group": "Drawn",
+  "by": "Eyepatch",
+  "license": "MIT",
+  "source": ""
+ },
+ {
+  "id": "roll-bone",
+  "title": "Paper roll, bone",
+  "group": "Drawn",
+  "by": "Eyepatch",
+  "license": "MIT",
+  "source": ""
+ },
+ {
+  "id": "roll-wine",
+  "title": "Paper roll, wine",
+  "group": "Drawn",
+  "by": "Eyepatch",
+  "license": "MIT",
+  "source": ""
+ },
+ {
+  "id": "roll-sea",
+  "title": "Paper roll, sea glass",
+  "group": "Drawn",
+  "by": "Eyepatch",
+  "license": "MIT",
+  "source": ""
+ },
+ {
+  "id": "great-wave",
+  "title": "The Great Wave",
+  "group": "Paintings",
+  "by": "Katsushika Hokusai, The Metropolitan Museum of Art",
+  "license": "CC0",
+  "source": "https://www.metmuseum.org/art/collection"
+ },
+ {
+  "id": "irises",
+  "title": "Irises at Yatsuhashi",
+  "group": "Paintings",
+  "by": "Ogata Kōrin, The Metropolitan Museum of Art",
+  "license": "CC0",
+  "source": "https://www.metmuseum.org/art/collection"
+ },
+ {
+  "id": "wheat-field",
+  "title": "Wheat Field with Cypresses",
+  "group": "Paintings",
+  "by": "Vincent van Gogh, The Metropolitan Museum of Art",
+  "license": "CC0",
+  "source": "https://www.metmuseum.org/art/collection"
+ },
+ {
+  "id": "rocky-mountains",
+  "title": "The Rocky Mountains",
+  "group": "Paintings",
+  "by": "Albert Bierstadt, The Metropolitan Museum of Art",
+  "license": "CC0",
+  "source": "https://www.metmuseum.org/art/collection"
+ },
+ {
+  "id": "oxbow",
+  "title": "The Oxbow",
+  "group": "Paintings",
+  "by": "Thomas Cole, The Metropolitan Museum of Art",
+  "license": "CC0",
+  "source": "https://www.metmuseum.org/art/collection"
+ },
+ {
+  "id": "carina",
+  "title": "Cosmic cliffs",
+  "group": "Space",
+  "by": "NASA, ESA, CSA, STScI",
+  "license": "Public domain",
+  "source": "https://images.nasa.gov"
+ }
+]
