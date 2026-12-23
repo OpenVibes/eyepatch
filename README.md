@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="https://openvibes.github.io/eyepatch/"><b>Website</b></a> ·
+  <a href="https://eyepatch.servewell.site/"><b>Website</b></a> ·
   <a href="https://github.com/OpenVibes/eyepatch/releases/latest/download/Eyepatch-mac.dmg">Mac app</a> ·
   <a href="https://github.com/OpenVibes/eyepatch/releases/latest/download/Eyepatch-android.apk">Android APK</a> ·
   <a href="#quick-start">Quick start</a> ·
