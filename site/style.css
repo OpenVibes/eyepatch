@@ -153,6 +153,18 @@ html:not(.live) .picks [aria-pressed] { color: var(--bone); } html:not(.live) .p
 .live .pin.below::before, .live .pin.below::after { display: none; }
 .live .pin.show { opacity: 1; }
 
+/* ---------- the film ---------- */
+.film { background: var(--deep); color: var(--bone); padding: clamp(80px, 13vh, 150px) var(--pad); }
+.film h2 { font-size: clamp(44px, 7.4vw, 124px); }
+.screen { position: relative; margin-top: clamp(32px, 5vh, 60px); max-width: calc((var(--screen) - 90px) * 16 / 9); aspect-ratio: 16 / 9; border-radius: clamp(14px, 2.2vw, 32px); overflow: clip; background: #000; }
+.screen video { display: block; width: 100%; height: 100%; }
+.play { display: none; position: absolute; inset: 0; padding: 2% 0 0 12%; place-items: center; } /* the middle of the iris in the still picture */
+.js .play:not([hidden]) { display: grid; }
+.play svg { width: clamp(40px, 6.4vw, 104px); fill: var(--bone); transform: translateX(6%); transition: transform 260ms var(--out), fill 200ms; }
+.play:hover svg { transform: translateX(6%) scale(1.14); fill: var(--eye); }
+.play:active svg { transform: translateX(6%) scale(0.94); transition-duration: 60ms; }
+.play:focus-visible { outline-offset: -8px; border-radius: clamp(14px, 2.2vw, 32px); }
+
 /* ---------- tools ---------- */
 .tools { background: var(--bone); padding: clamp(90px, 15vh, 170px) var(--pad) clamp(80px, 13vh, 150px); }
 .tools h2, .install h2 { font-size: clamp(44px, 7.4vw, 124px); }

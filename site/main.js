@@ -96,8 +96,14 @@ pick(0, true);
 new ResizeObserver(() => { wireEnds(); if (!swinging) { Object.assign(end, goal); drawWire(); } }).observe(belt);
 $(".row").addEventListener("scroll", () => { wireEnds(); Object.assign(end, goal); drawWire(); }, { passive: true });
 
+// ------------------------------------------------------------------ the film: its still picture is the lens it opens with, and the lens is the button
+const film = $(".film video"), play = $(".film .play");
+film.controls = false;
+play.addEventListener("click", () => { film.controls = true; film.play().catch(() => {}); film.focus(); });
+film.addEventListener("play", () => { film.controls = true; play.hidden = true; });
+
 // ------------------------------------------------------------------ the page's colours, the menu and the face at the end
-const light = [[$(".tools"), "bone"], [$(".phone"), "eye"], [$(".install"), "bone"], [$(".end"), "wine"]], COLOUR = { wine: "#3d0a15", deep: "#17080c", bone: "#f7eddd", eye: "#ffc247" };
+const light = [[$(".film"), "deep"], [$(".tools"), "bone"], [$(".phone"), "eye"], [$(".install"), "bone"], [$(".end"), "wine"]], COLOUR = { wine: "#3d0a15", deep: "#17080c", bone: "#f7eddd", eye: "#ffc247" };
 let lastY = scrollY;
 function onScroll() {
   const y = scrollY;
